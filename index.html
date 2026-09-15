@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0a08" />
+    <title>WingFlow — Turn Leads Into Booked Calls</title>
+
+    <!--
+      Load two Google Fonts: "Fraunces" (a serif font used for big
+      headings) and "Inter" (a clean sans-serif font used for normal
+      text). The "preconnect" links below just help the browser
+      connect to Google Fonts a little faster.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- =================================================================
+         HEADER
+         The top bar of the site: logo on the left, nav links in the
+         middle, and a "Book a Call" button on the right. It stays
+         stuck to the top of the screen while scrolling (see
+         ".site-header" in style.css, which uses "position: sticky").
+         Each nav link's href (like "#pricing") points to the "id" of
+         a <section> further down the page — clicking it jumps there.
+    ================================================================== -->
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="WingFlow home">
+        <!-- The little squiggly-line logo icon next to the brand name.
+             It's drawn directly in the HTML using SVG (Scalable Vector
+             Graphics) instead of an image file, so it stays sharp at
+             any size and can be recolored with CSS. -->
+        <span class="icon brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 22c4-10 7-14 9-14 2 6 3 10 5 10 2 0 4-6 6-14M4 22c2-2 4-3 6-3" />
+          </svg>
+        </span>
+        <span>WingFlow</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#system">Features</a>
+        <a href="#framework">System</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="button button-small" href="#book">Book a Call</a>
+    </header>
+
+    <main id="top">
+      <!-- ===============================================================
+           HERO
+           The big introduction section at the very top of the page:
+           the main headline, the short description under it, the two
+           call-to-action buttons, the star rating, and the row of
+           client names. This is usually the first thing a visitor sees.
+      ================================================================ -->
+      <section class="hero section-shell" id="book">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <span class="hero-kicker">AI systems for coaches &amp; consultants</span>
+        <h1>Turn Leads Into Booked Calls<br /><em class="accent-gold">Automatically.</em></h1>
+        <p class="hero-copy">
+          We build AI-powered systems for coaches and consultants that qualify, follow up,<br class="desktop-only" />
+          and book calls with your leads — without adding more work to your day.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#system">Book a Free Call <span class="arrow">→</span></a>
+          <button class="button button-ghost demo-button" type="button">
+            <span class="icon" aria-hidden="true" style="width:12px;height:12px;">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7-11-7Z" /></svg>
+            </span>
+            Watch a 60s Demo
+          </button>
+        </div>
+        <div class="trust"><span class="stars">★★★★★</span><span>Over 100+ partners trust us</span></div>
+
+        <!-- Row of client/company names shown as plain text. To use
+             real logo images instead, replace each <span> with an
+             <img src="logo.png" alt="Company name" /> tag. -->
+        <div class="logo-row" aria-label="Customer logos">
+          <span>Northbeam Coaching</span>
+          <span>Ledger &amp; Co.</span>
+          <span>Solstice Advisory</span>
+          <span>PVLabs</span>
+          <span>Ardent Collective</span>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           PROBLEM SECTION
+           A 2x2 grid of four cards explaining the visitor's problem.
+           Each card has a large faint number (01, 02, 03, 04), a small
+           icon, a short title (<h3>), and a description (<p>). To add
+           a 5th card, copy one whole <article class="feature-card">
+           block and edit its text/number.
+      ================================================================ -->
+      <section class="section-shell problem" id="problem">
+        <h2>You're Already Getting Leads.<br />You're Just Losing Some <em>Along the Way.</em></h2>
+        <p class="section-copy">The bottleneck isn't traffic — it's what happens after someone shows interest.</p>
+        <div class="card-grid two-by-two">
+          <article class="feature-card">
+            <span class="card-index" aria-hidden="true">01</span>
+            <span class="icon icon-clock" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg>
+            </span>
+            <h3>Slow Response</h3>
+            <p>Every hour without a reply reduces the chance of ever booking that lead.</p>
+          </article>
+          <article class="feature-card">
+            <span class="card-index" aria-hidden="true">02</span>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3.5" /><path d="M5.5 5.5l13 13" /></svg>
+            </span>
+            <h3>Unqualified Calls</h3>
+            <p>Your calendar fills up with people who were never a real fit.</p>
+          </article>
+          <article class="feature-card">
+            <span class="card-index" aria-hidden="true">03</span>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10.5H9.5l-4 4V5.5Z" stroke-dasharray="2.6 2.6" /></svg>
+            </span>
+            <h3>Missed Follow-ups</h3>
+            <p>Leads who weren't ready today get forgotten by tomorrow.</p>
+          </article>
+          <article class="feature-card">
+            <span class="card-index" aria-hidden="true">04</span>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V13" /><path d="M10 19V7" opacity="0.65" /><path d="M16 19v-3.5" opacity="0.35" /></svg>
+            </span>
+            <h3>No Visibility</h3>
+            <p>You have no clear picture of what's working, and what isn't.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SOLUTION SECTION
+           Introduces the product with two side-by-side mock screenshots:
+           a fake chat conversation ("AI Assistant" card) and a fake
+           calendar/booking widget ("Automated Booking" card). These are
+           just styled HTML, not real functioning apps.
+      ================================================================ -->
+      <section class="section-shell solution" id="system" data-band="soft">
+        <span class="kicker">the solution</span>
+        <h2>Meet Your Always-On <em>Client Machine.</em></h2>
+        <p class="section-copy">
+          A single system that captures, qualifies, follows up and books — while you<br class="desktop-only" />
+          focus on delivery.
+        </p>
+        <div class="hero-actions compact"><a class="button" href="#framework">See How It Works</a><a class="button button-ghost" href="#framework">Explore the System</a></div>
+        <div class="machine-grid">
+          <article class="interface-card assistant-card">
+            <div class="interface-heading">
+              <span class="mini-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-4 4V16H4V5Z" /></svg>
+              </span>
+              <div><strong>AI Assistant</strong><small>Online • Reply in seconds</small></div>
+            </div>
+            <div class="chat-line received">Hey! I saw you visited the pricing page — want me to check a fit?</div>
+            <div class="chat-line sent">Yeah, we're a consulting agency doing ~$40k/mo.</div>
+            <div class="chat-line received active">Perfect. I have a slot Thursday 2pm — want me to lock it?</div>
+            <div class="typing">•••</div>
+            <div class="input-line">
+              Type a message...
+              <span class="icon" aria-hidden="true" style="width:16px;height:16px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-6-7-2Z" /></svg>
+              </span>
+            </div>
+          </article>
+          <article class="interface-card calendar-card">
+            <div class="interface-heading">
+              <span class="mini-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 9.5h17" /><path d="M8 3v4M16 3v4" /></svg>
+              </span>
+              <strong>Automated Booking</strong>
+              <span class="live">Live</span>
+            </div>
+            <div class="calendar">
+              <div class="weekdays"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+              <div class="dates"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span class="available">9</span><span>10</span><span class="selected">11</span><span>12</span><span class="available">13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span></div>
+            </div>
+            <div class="event"><strong>Discovery Call</strong><small>Thu 2:00 PM</small><em>Booked</em></div>
+            <div class="event"><strong>Strategy Session</strong><small>Fri 11:00 AM</small><em class="pending">Pending</em></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           FRAMEWORK SECTION — "4 Parts"
+           A vertical list of 4 rows, each with a big faint number, a
+           title + description on the left, and a small preview box on
+           the right (chat bubble, checklist, booking card, or list of
+           follow-up messages). To add a 5th row, copy one whole
+           <article class="system-card"> block.
+      ================================================================ -->
+      <section class="section-shell framework" id="framework">
+        <h2>Your Lead Conversion System,<br />in <em>4 Parts.</em></h2>
+        <p class="section-copy">
+          Every piece works together to capture, qualify, follow up with, and book more<br class="desktop-only" />
+          of the leads you already have.
+        </p>
+        <div class="timeline-grid">
+          <article class="system-card">
+            <span class="index-mark" aria-hidden="true">01</span>
+            <div class="card-copy">
+              <div class="card-top">
+                <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-4 4V16H4V5Z" /></svg></span>
+                <strong>AI Receptionist</strong>
+              </div>
+              <p>Every visitor gets an immediate, on-brand response — 24/7.</p>
+            </div>
+            <div class="assistant-preview"><strong>WingFlow Assistant</strong><div>Hi! I can help you find the best plan — mind if I ask two quick questions?</div></div>
+          </article>
+
+          <article class="system-card">
+            <span class="index-mark" aria-hidden="true">02</span>
+            <div class="card-copy">
+              <div class="card-top">
+                <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h4M5 12h4M5 17h4" /><path d="M12 7h7M12 12h7M12 17h7" /></svg></span>
+                <strong>AI Lead Qualifier</strong>
+              </div>
+              <p>Asks the right questions and identifies serious prospects automatically.</p>
+            </div>
+            <div class="qualifier-preview"><div><span>Budget</span><b>$5k+ / mo</b></div><div><span>Timeline</span><b>30 days</b></div><div><span>Role</span><b>Founder</b></div><div class="score"><span>Fit Score</span><b>92 / 100</b></div></div>
+          </article>
+
+          <article class="system-card">
+            <span class="index-mark" aria-hidden="true">03</span>
+            <div class="card-copy">
+              <div class="card-top">
+                <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 9.5h17" /><path d="M9 14l2 2 4-4" /></svg></span>
+                <strong>Automated Booking</strong>
+              </div>
+              <p>Qualified prospects are directed straight to your calendar.</p>
+            </div>
+            <div class="booking-preview">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 9.5h17" /></svg></span>
+              <div><b>Discovery Call – Thu 2:00 PM</b><small>30 min • Google Meet</small></div>
+              <button class="confirm-button">Confirm</button>
+            </div>
+          </article>
+
+          <article class="system-card">
+            <span class="index-mark" aria-hidden="true">04</span>
+            <div class="card-copy">
+              <div class="card-top">
+                <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-6-7-2Z" /></svg></span>
+                <strong>Automated Follow-Up</strong>
+              </div>
+              <p>Leads not ready today receive personalized follow-up tomorrow.</p>
+            </div>
+            <div class="followup-preview">
+              <div><small>Day 1</small>"Just checking in — any questions on the plan?"</div>
+              <div><small>Day 3</small>"Here's a case study similar to your setup."</div>
+              <div><small>Day 7</small>"Want me to hold a slot for next week?"</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           STEPS SECTION — "4 Simple Steps"
+           Four cards in a row, each with a numbered circle (01–04), a
+           short title, and one line of text. A thin horizontal line
+           connects the circles visually (drawn in CSS, not an image).
+      ================================================================ -->
+      <section class="section-shell steps" id="steps" data-band="soft">
+        <h2>From Lead to Booked<br />Call in <em>4 Simple Steps.</em></h2>
+        <p class="section-copy">The clean path from first click to confirmed call — fully automated.</p>
+        <div class="flow-row">
+          <article class="step-card">
+            <div class="step-index">01</div>
+            <h3>Capture</h3>
+            <p>Every website visitor gets an immediate response.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-index">02</div>
+            <h3>Qualify</h3>
+            <p>AI asks the right questions and identifies serious prospects.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-index">03</div>
+            <h3>Follow Up</h3>
+            <p>Leads not ready today get personalized follow-up automatically.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-index">04</div>
+            <h3>Book</h3>
+            <p>Qualified prospects are directed straight to your calendar.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           "OLD WAY VS NEW WAY" SECTION
+           Two side-by-side cards comparing doing things manually (left,
+           with ✕ marks) against using WingFlow (right, with ✓ marks).
+           Each bullet point is just an <li> in a plain list.
+      ================================================================ -->
+      <section class="shift section-shell" id="shift">
+        <span class="kicker">the shift</span>
+        <h2>Stop Managing the<br />Process. Start Managing<br />the <em>Opportunity.</em></h2>
+        <div class="compare-grid">
+          <article class="compare-card old-way">
+            <div class="compare-heading"><span class="status-badge bad">MANUAL</span><span>The old way</span></div>
+            <ul>
+              <li>Manual replies to every inbound message</li>
+              <li>DMs, forms, and emails scattered everywhere</li>
+              <li>Follow-ups slip through the cracks</li>
+              <li>Weekends spent chasing cold leads</li>
+              <li>No clarity on what's actually working</li>
+              <li>Booked calls with the wrong people</li>
+            </ul>
+          </article>
+          <article class="compare-card new-way">
+            <div class="compare-heading"><span class="status-badge good">SYSTEM</span><span>The WingFlow way</span></div>
+            <ul>
+              <li>Instant AI replies across every channel</li>
+              <li>One inbox with a single source of truth</li>
+              <li>Personalized follow-up sequences on autopilot</li>
+              <li>Your weekends back — the system runs itself</li>
+              <li>Clean dashboards showing every KPI</li>
+              <li>Only qualified prospects hit your calendar</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           DASHBOARD PREVIEW SECTION
+           A fake screenshot of a dashboard, built entirely from HTML
+           and CSS (no real chart library or live data). It shows some
+           stat boxes, a bar chart made of styled <i> elements, and a
+           list of "recent leads". All numbers here are hard-coded text.
+      ================================================================ -->
+      <section class="insights section-shell" id="insights" data-band="soft">
+        <h2>See What's Happening<br />With <em>Your Leads.</em></h2>
+        <p class="section-copy">
+          Real-time dashboards that show exactly where every lead is, and what the<br class="desktop-only" />
+          system is doing about it.
+        </p>
+        <div class="dashboard-window">
+          <div class="window-bar"><div class="traffic-lights"><i></i><i></i><i></i></div><span>wingflow.app / dashboard</span><small>Last 30 days</small></div>
+          <div class="dashboard-heading"><strong>Dashboard</strong><div><button>Export</button><button class="primary-mini">New Campaign</button></div></div>
+          <div class="metric-grid">
+            <div><small>Total Leads</small><b>2,847</b><em>↗ +12%</em></div>
+            <div class="metric-highlight"><small>Qualified</small><b>1,412</b><em>↗ +18%</em></div>
+            <div><small>Booked Calls</small><b>587</b><em>↗ +7%</em></div>
+            <div><small>Show Rate</small><b>82.4%</b><em class="down">↘ -0.6%</em></div>
+          </div>
+          <div class="dashboard-panels">
+            <div class="chart-panel">
+              <small>Leads to Booked Calls</small>
+              <strong>Conversion Trend <em>↗ +14.2%</em></strong>
+              <div class="bars"><i style="height:35%"></i><i style="height:50%"></i><i style="height:44%"></i><i style="height:67%"></i><i style="height:55%"></i><i style="height:73%"></i><i style="height:60%"></i><i style="height:84%"></i><i style="height:72%"></i><i style="height:91%"></i><i style="height:86%"></i><i style="height:100%" class="current"></i></div>
+              <div class="months"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+            </div>
+            <div class="recent-panel">
+              <strong>Recent Leads <span>•••</span></strong>
+              <div class="lead-row"><b>Sarah Chen<small>Peak Coaching</small></b><em class="tag-booked">Booked</em><small>2m ago</small></div>
+              <div class="lead-row"><b>Marcus Reid<small>Reid Consulting</small></b><em class="tag-qualified">Qualified</em><small>18m ago</small></div>
+              <div class="lead-row"><b>Aisha Patel<small>Growth Labs</small></b><em class="tag-booked">Booked</em><small>1h ago</small></div>
+              <div class="lead-row"><b>James Cole<small>Cole Advisory</small></b><em class="tag-followup">Follow-up</em><small>3h ago</small></div>
+              <div class="lead-row"><b>Nora Kim<small>Kim Studio</small></b><em class="tag-booked">Booked</em><small>5h ago</small></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           PRICING SECTION
+           Three pricing plan cards side by side: Starter, Growth (the
+           "Most popular" one, highlighted), and Scale. Each card has a
+           title, a price, a feature list, and a button. To change a
+           price or feature, just edit the text inside that card.
+      ================================================================ -->
+      <section class="pricing section-shell" id="pricing">
+        <h2>Choose Your Level of<br /><em>Automation.</em></h2>
+        <p class="section-copy">
+          Choose the right level to match your workflow — all plans include our core<br class="desktop-only" />
+          system engineered for maximum conversion.
+        </p>
+        <div class="pricing-grid">
+          <article class="price-card tier-starter">
+            <div class="price-title"><strong>Starter</strong><small>Best for solo coaches</small></div>
+            <div class="price">$1,490<small>/month</small></div>
+            <ul><li>AI Receptionist on your site</li><li>Instant lead qualification</li><li>Calendar booking automation</li><li>1 follow-up sequence</li><li>Weekly performance report</li></ul>
+            <a class="outline-button" href="#book">Start with Starter <span>→</span></a>
+          </article>
+          <article class="price-card popular tier-growth">
+            <span class="popular-badge">Most popular</span>
+            <div class="price-title"><strong>Growth</strong><small>For growing teams</small></div>
+            <div class="price">$2,890<small>/month</small></div>
+            <ul><li>Everything in Starter</li><li>Multi-channel automation (DM, email, SMS)</li><li>Advanced qualification logic</li><li>Unlimited follow-up sequences</li><li>Live analytics dashboard</li><li>Priority support</li></ul>
+            <a class="button" href="#book">Choose Growth <span>→</span></a>
+          </article>
+          <article class="price-card tier-scale">
+            <div class="price-title"><strong>Scale</strong><small>For 7-figure operators</small></div>
+            <div class="price custom-price">Custom</div>
+            <ul><li>Everything in Growth</li><li>Dedicated systems architect</li><li>Custom AI voice + tone</li><li>CRM &amp; pipeline integrations</li><li>White-glove onboarding</li></ul>
+            <a class="outline-button" href="#book">Talk to Sales <span>→</span></a>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           AUDIENCE SECTION — who this product is for / not for
+           Two cards side by side: a green "this is for you if" list and
+           a red "it's probably not for you if" list. Each list item is
+           a plain <li> — the ✓ and ✕ marks are added automatically by
+           CSS, not typed into the text.
+      ================================================================ -->
+      <section class="audience section-shell" id="audience" data-band="soft">
+        <span class="kicker">who it's for</span>
+        <h2>Built for Coaches &amp; Consultants<br />Who <em>Already Have Demand.</em></h2>
+        <p class="section-copy">
+          Our system is for operators who already have momentum — and want a proper<br class="desktop-only" />
+          machine behind it.
+        </p>
+        <div class="audience-grid">
+          <article class="fit-card fit">
+            <div class="fit-label">THIS IS FOR YOU IF</div>
+            <ul>
+              <li>You already get inbound leads but lose too many</li>
+              <li>Your calendar has gaps that shouldn't exist</li>
+              <li>You reply to DMs and emails yourself</li>
+              <li>You want to scale delivery, not admin</li>
+              <li>You want data instead of gut feel</li>
+            </ul>
+          </article>
+          <article class="fit-card not-fit">
+            <div class="fit-label">IT'S PROBABLY NOT FOR YOU IF</div>
+            <ul>
+              <li>You don't have any leads flowing in yet</li>
+              <li>You want a "set &amp; forget" magic bullet</li>
+              <li>You aren't willing to install the systems</li>
+              <li>You want to compete on price, not outcomes</li>
+              <li>You aren't committed to consistent follow-up</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           FAQ SECTION
+           A list of expandable questions using the native HTML
+           <details>/<summary> elements — clicking a question opens and
+           closes its answer automatically, no JavaScript needed for
+           that part. main.js only handles swapping the "+" / "−" sign.
+           To add a new question, copy one whole <details>...</details>
+           block and edit the question/answer text.
+      ================================================================ -->
+      <section class="faq section-shell" id="faq">
+        <h2>Questions? We've<br />Got <em>Answers.</em></h2>
+        <p class="section-copy">
+          Everything you need to know before you talk to us. If we missed something,<br class="desktop-only" />
+          book a call.
+        </p>
+        <div class="faq-list">
+          <details open><summary>How fast can WingFlow be up and running?<span>−</span></summary><p>Most systems are fully installed and live within 7–14 days depending on the level of automation and integrations you need.</p></details>
+          <details><summary>Do I need a big tech stack for this to work?<span>+</span></summary><p>No. We connect the tools you already use and keep the system simple to manage.</p></details>
+          <details><summary>Will the AI actually sound like me?<span>+</span></summary><p>Yes. We shape the assistant around your voice, offer, and communication style.</p></details>
+          <details><summary>What if a lead needs a real human?<span>+</span></summary><p>The system can hand conversations to your team whenever a human touch is needed.</p></details>
+          <details><summary>Can I keep my existing calendar and CRM?<span>+</span></summary><p>Yes. WingFlow is designed to fit into your existing calendar and customer workflow.</p></details>
+          <details><summary>What kind of results should I realistically expect?<span>+</span></summary><p>Results vary by offer and lead volume, but the goal is to respond faster, qualify better, and recover missed opportunities.</p></details>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           FINAL CALL-TO-ACTION SECTION
+           One last "book a call" pitch near the bottom of the page,
+           right before the footer. Same button layout as the hero.
+      ================================================================ -->
+      <section class="final-cta section-shell">
+        <div class="final-cta-glow" aria-hidden="true"></div>
+        <h2>Your Next Lead Is<br />Already Out There.</h2>
+        <p>Let's make sure they don't slip through the cracks. Install a system that<br class="desktop-only" /> captures, qualifies and books — while you focus on the client work.</p>
+        <div class="hero-actions compact">
+          <a class="button" href="#book">Book a Call <span class="arrow">→</span></a>
+          <button class="button button-ghost demo-button" type="button">
+            <span class="icon" aria-hidden="true" style="width:12px;height:12px;">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7-11-7Z" /></svg>
+            </span>
+            Watch a 60s Demo
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         FOOTER
+         The bottom of the page: brand info + newsletter signup on the
+         left, three columns of links (Product / Company / Resources),
+         and a bottom strip with copyright text, legal links, and
+         social media icons.
+    ==================================================================== -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <span class="icon brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22c4-10 7-14 9-14 2 6 3 10 5 10 2 0 4-6 6-14M4 22c2-2 4-3 6-3" /></svg>
+            </span>
+            <span>WingFlow</span>
+          </a>
+          <p>We build always-on client acquisition systems for coaches and consultants — so you can focus on the work you're here to do.</p>
+          <label for="newsletter">SUBSCRIBE TO OUR NEWSLETTER</label>
+          <div class="subscribe"><input id="newsletter" type="email" placeholder="you@company.com" aria-label="Email address" /><button type="button">Subscribe</button></div>
+        </div>
+        <div class="footer-column"><strong>Product</strong><a href="#system">Features</a><a href="#pricing">Pricing</a><a href="#framework">Integrations</a><a href="#insights">Changelog</a></div>
+        <div class="footer-column"><strong>Company</strong><a href="#audience">About</a><a href="#faq">Careers</a><a href="#faq">Blog</a><a href="#faq">Press</a></div>
+        <div class="footer-column"><strong>Resources</strong><a href="#audience">Case Studies</a><a href="#faq">Community</a><a href="#faq">Help Center</a><a href="#faq">Security</a></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 WingFlow. All rights reserved.</span>
+        <div><a href="#faq">Privacy</a><a href="#faq">Terms</a><a href="#faq">Cookies</a></div>
+        <div class="socials">
+          <a href="#top" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M8 11v5M8 8v.01M12 16v-5M12 11c0-1.5 1-2 2-2s2 .8 2 2v5" /></svg></a>
+          <a href="#top" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19" /></svg></a>
+          <a href="#top" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===================================================================
+         DEMO MODAL (popup window)
+         This is hidden by default (see ".modal" in style.css) and is
+         shown by main.js whenever any "Watch a 60s Demo" button is
+         clicked. It closes when the × button, "Got it" button, the
+         dark background, or the Escape key is used — all handled in
+         main.js. There's no real video here, just a placeholder.
+    ==================================================================== -->
+    <div class="modal" aria-hidden="true">
+      <div class="modal-panel">
+        <button class="modal-close" type="button" aria-label="Close demo">×</button>
+        <div class="play-large" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7-11-7Z" /></svg>
+        </div>
+        <h2>See WingFlow in action</h2>
+        <p>Watch how a lead moves from first response to booked call.</p>
+        <button class="button modal-dismiss" type="button">Got it</button>
+      </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
