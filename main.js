@@ -111,3 +111,67 @@ var observer = new IntersectionObserver(
   { threshold: 0.15 } // fire once 15% of the element is visible
 )
 revealTargets.forEach(function (el) { observer.observe(el) })
+
+
+
+
+
+
+const contactForm = document.getElementById("contact-form");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const submitButton = contactForm.querySelector(".contact-submit");
+
+    const formData = new FormData(contactForm);
+
+    const data = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      message: formData.get("message")
+    };
+
+    submitButton.disabled = true;
+    submitButton.innerHTML = "Sending...";
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Something went wrong.");
+      }
+
+      submitButton.innerHTML = "Message Sent ✓";
+
+      contactForm.reset();
+
+      setTimeout(() => {
+        submitButton.innerHTML =
+          'Send Message <span aria-hidden="true">→</span>';
+
+        submitButton.disabled = false;
+      }, 3000);
+
+    } catch (error) {
+      console.error(error);
+
+      submitButton.innerHTML = "Try Again";
+
+      submitButton.disabled = false;
+
+      alert(
+        "We couldn't send your message right now. Please try again."
+      );
+    }
+  });
+}
