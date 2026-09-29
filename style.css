@@ -858,14 +858,498 @@ h2 { font-size: clamp(30px, 4vw, 46px); margin-top: 4px; }
 .tag-qualified { color: var(--gold-2); background: var(--gold-soft); }
 .tag-followup { color: var(--pending); background: var(--pending-soft); }
 
+
+
+
+
+
+
+
+
+
 /* ---------------------------------------------------------------------
-   14. PRICING SECTION (the 3 plan cards)
+  Founding partner PRICING SECTION 
+   ------------------------------------------------------------------ */
+
+
+/* =========================================================
+   WincyFlow — Founding Partner Pricing
+   PRICING SECTION ONLY
+   ========================================================= */
+
+.pricing {
+  text-align: center;
+}
+
+.pricing-kicker {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #d9a84e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.pricing h2 {
+  margin: 0 auto;
+  max-width: 760px;
+}
+
+.pricing-intro {
+  max-width: 650px;
+  margin: 20px auto 0;
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.founding-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 25px auto 40px;
+  color: #888;
+  font-size: 12px;
+}
+
+.founding-note strong {
+  color: #eee;
+}
+
+.founding-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d9a84e;
+  box-shadow: 0 0 12px rgba(217, 168, 78, 0.5);
+}
+
+
+/* =========================
+   THREE PRICING CARDS
+   ========================= */
+
+.pricing .pricing-grid {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+
+  text-align: left;
+  align-items: stretch;
+}
+
+
+/* =========================
+   CARD
+   ========================= */
+
+.pricing .price-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 32px 28px;
+
+  min-height: 560px;
+
+  background: #0d0d0c;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+
+  box-sizing: border-box;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.pricing .price-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(217, 168, 78, 0.4);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================
+   CARD TITLE
+   ========================= */
+
+.pricing .price-title strong {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #f5f1e8;
+
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.pricing .price-title small {
+  display: block;
+
+  min-height: 42px;
+
+  color: #888;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+
+/* =========================
+   PRICE
+   ========================= */
+
+.pricing .price {
+  margin-top: 25px;
+  margin-bottom: 6px;
+
+  color: #f2c66d;
+
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.pricing .price small {
+  display: block;
+
+  margin-top: 7px;
+
+  color: #999;
+
+  font-size: 11px;
+  font-weight: 400;
+}
+
+
+/* =========================
+   STANDARD PRICE
+   ========================= */
+
+.pricing .standard-price {
+  margin: 8px 0 25px;
+
+  color: #666;
+
+  font-size: 11px;
+}
+
+.pricing .standard-price s {
+  text-decoration-color: #d9a84e;
+}
+
+
+/* =========================
+   FEATURE LIST
+   ========================= */
+
+.pricing .price-card ul {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.pricing .price-card li {
+  position: relative;
+
+  padding-left: 20px;
+
+  color: #aaa;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.pricing .price-card li::before {
+  content: "✓";
+
+  position: absolute;
+  left: 0;
+  top: 0;
+
+  color: #d9a84e;
+
+  font-size: 11px;
+}
+
+
+/* =========================
+   BUTTON
+   ========================= */
+
+.pricing .price-card .button,
+.pricing .price-card .outline-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  margin-top: auto;
+  padding: 13px 18px;
+
+  box-sizing: border-box;
+
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+
+/* GOLD BUTTON */
+
+.pricing .price-card .button {
+  background: #d9a84e;
+  color: #0b0b0a;
+
+  border: 1px solid #d9a84e;
+}
+
+.pricing .price-card .button:hover {
+  background: #edc676;
+  border-color: #edc676;
+}
+
+
+/* OUTLINE BUTTON */
+
+.pricing .price-card .outline-button {
+  background: transparent;
+  color: #e7e1d5;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.pricing .price-card .outline-button:hover {
+  border-color: #d9a84e;
+  color: #d9a84e;
+}
+
+
+/* =========================
+   FOUNDING PARTNER BADGE
+   ========================= */
+
+.pricing .popular {
+  border-color: rgba(217, 168, 78, 0.55);
+
+  box-shadow:
+    0 0 0 1px rgba(217, 168, 78, 0.08),
+    0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.pricing .popular-badge {
+  position: absolute;
+
+  top: -13px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 6px 13px;
+
+  white-space: nowrap;
+
+  background: #d9a84e;
+  color: #0b0b0a;
+
+  border-radius: 999px;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+
+/* =========================
+   FOUNDING BENEFITS
+   ========================= */
+
+.founding-benefits {
+  width: 100%;
+  max-width: 1000px;
+
+  margin: 50px auto 0;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 16px;
+
+  text-align: left;
+}
+
+.founding-benefit {
+  display: flex;
+  gap: 14px;
+
+  padding: 20px;
+
+  background: rgba(255, 255, 255, 0.015);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+
+  box-sizing: border-box;
+}
+
+.founding-benefit > span {
+  flex-shrink: 0;
+
+  color: #d9a84e;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.founding-benefit strong {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: #eee;
+
+  font-size: 12px;
+}
+
+.founding-benefit p {
+  margin: 0;
+
+  color: #777;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+
+/* =========================
+   FOOTNOTE
+   ========================= */
+
+.founding-footnote {
+  max-width: 680px;
+
+  margin: 25px auto 0;
+
+  color: #666;
+
+  font-size: 10px;
+  line-height: 1.7;
+
+  text-align: center;
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 800px) {
+
+  .pricing .pricing-grid {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+  }
+
+  .pricing .price-card {
+    min-height: auto;
+  }
+
+  .pricing .price-card .button,
+  .pricing .price-card .outline-button {
+    margin-top: 30px;
+  }
+
+  .founding-benefits {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+  }
+
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+  .pricing-intro {
+    font-size: 13px;
+  }
+
+  .pricing .price-card {
+    padding: 26px 22px;
+  }
+
+  .pricing .price {
+    font-size: 30px;
+  }
+
+}
+
+
+
+
+/* ---------------------------------------------------------------------
+   ---------------------------------------------------------------------
+   ------------------------------------------------------------------ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 
+/* ---------------------------------------------------------------------
+   Real PRICING SECTION (the 3 plan cards)
    ---------------------------------------------------------------------
    Each plan card has a colored left-edge stripe. The middle "Growth"
    plan is marked ".popular" and gets extra gold styling + a "Most
    popular" badge to make it stand out from the other two.
    ------------------------------------------------------------------ */
-.pricing-grid {
+/* .pricing-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
@@ -936,7 +1420,7 @@ h2 { font-size: clamp(30px, 4vw, 46px); margin-top: 4px; }
 }
 .outline-button:hover { background: rgba(255, 255, 255, 0.04); border-color: rgba(198, 154, 74, 0.3); }
 .outline-button span { transition: transform 0.18s ease; }
-.outline-button:hover span { transform: translateX(3px); }
+.outline-button:hover span { transform: translateX(3px); }  */
 
 /* ---------------------------------------------------------------------
    15. AUDIENCE SECTION ("who it's for" / "not for" cards)
