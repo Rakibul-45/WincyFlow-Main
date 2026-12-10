@@ -28,6 +28,9 @@ export default async function handler(req, res) {
       });
     }
 
+    const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    const safeName = esc(name), safeEmail = esc(email), safeMessage = esc(message).replace(/\n/g, "<br>");
+
     // Send email through Resend
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -41,19 +44,19 @@ export default async function handler(req, res) {
         from: "WincyFlow <hasan@wincyflow.com>",
         to: ["hasan@wincyflow.com"],
         reply_to: email,
-        subject: `New WincyFlow enquiry from ${name}`,
+        subject: `New WincyFlow enquiry from ${String(name).replace(/[\r\n]+/g, " ")}`,
 
         html: `
           <div style="font-family: Arial, sans-serif; line-height: 1.6;">
             <h2>New WincyFlow Enquiry</h2>
 
-            <p><strong>Name:</strong> ${name}</p>
+            <p><strong>Name:</strong> ${safeName}</p>
 
-            <p><strong>Email:</strong> ${email}</p>
+            <p><strong>Email:</strong> ${safeEmail}</p>
 
             <p><strong>How can we help?</strong></p>
 
-            <p>${message}</p>
+            <p>${safeMessage}</p>
 
             <hr />
 
